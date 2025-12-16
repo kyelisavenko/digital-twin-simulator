@@ -1,0 +1,98 @@
+# Docker Compose for debugging
+# Usage: docker compose -f docker-compose.debug.yml up --build
+
+services:
+  # Digital Twin Simulator Backend - DEBUG BUILD
+  # By default uses gdbserver - app waits for debugger to connect on port 2345
+  # To run without waiting, override command: ["./digital-twin-simulator"]
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.debug
+    container_name: digital-twin-backend-debug
+    ports:
+      - "3000:3000"
+      - "2345:2345"  # GDB remote debug port
+    # Uncomment below to run without waiting for debugger:
+    # command: ["./digital-twin-simulator"]
+    environment:
+      - HOST=0.0.0.0
+      - PORT=3000
+      - INFLUX_URL=http://influxdb:8086
+      - INFLUX_TOKEN=dev-token-digital-twin-2025
+      - INFLUX_ORG=digital-twin
+      - INFLUX_BUCKET=sensor_data
+      - SIM_TICK_MS=1000
+      - SENSORS_CONFIG=config/sensors.json
+      - TENANTS_CONFIG=config/tenants.json
+      - DEFAULT_TENANT_ID=default
+      - API_KEY=dev-api-key
+      - RUST_LOG=debug,digital_twin_simulator=trace
+      - RUST_BACKTRACE=1
+      # MQTT Configuration
+      - MQTT_URL=mqtt://mosquitto:1883
+      - MQTT_BASE_TOPIC=dtwin
+      # OPC UA Configuration (optional)
+      - OPCUA_ENDPOINT=opc.tcp://0.0.0.0:4840
+    depends_on:
+      influxdb:
+        condition: service_healthy
+      mosquitto:
+        condition: service_started
+    security_opt:
+      - seccomp:unconfined  # Required for gdb/ptrace
+    cap_add:
+      - SYS_PTRACE  # Required for debugging
+    restart: "no"  # Don't restart during debugging
+
+  # React Frontend
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: digital-twin-frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+  # InfluxDB for time-series storage
+  influxdb:
+    image: influxdb:2.7
+    container_name: digital-twin-influxdb
+    ports:
+      - "8086:8086"
+    environment:
+      - DOCKER_INFLUXDB_INIT_MODE=setup
+      - DOCKER_INFLUXDB_INIT_USERNAME=admin
+      - DOCKER_INFLUXDB_INIT_PASSWORD=adminpassword
+      - DOCKER_INFLUXDB_INIT_ORG=digital-twin
+      - DOCKER_INFLUXDB_INIT_BUCKET=sensor_data
+      - DOCKER_INFLUXDB_INIT_ADMIN_TOKEN=dev-token-digital-twin-2025
+    volumes:
+      - influxdb-data:/var/lib/influxdb2
+      - influxdb-config:/etc/influxdb2
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8086/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # MQTT broker
+  mosquitto:
+    image: eclipse-mosquitto:2
+    container_name: digital-twin-mqtt
+    ports:
+      - "1883:1883"
+      - "9001:9001"
+    volumes:
+      - ./config/mosquitto.conf:/mosquitto/config/mosquitto.conf
+      - mosquitto-data:/mosquitto/data
+      - mosquitto-log:/mosquitto/log
+
+volumes:
+  influxdb-data:
+  influxdb-config:
+  mosquitto-data:
+  mosquitto-log:

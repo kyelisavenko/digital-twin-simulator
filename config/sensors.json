@@ -1,0 +1,110 @@
+[
+  {
+    "sensor_id": "temp-001",
+    "name": "Reactor Temperature",
+    "sensor_type": "temperature",
+    "unit": "C",
+    "baseline": { "center": 75.0, "min": 20.0, "max": 150.0 },
+    "noise": { "std_dev": 2.0, "random_walk_factor": 0.1 },
+    "site": "plant-a",
+    "area": "reactor-1"
+  },
+  {
+    "sensor_id": "temp-002",
+    "name": "Cooling Tower Temperature",
+    "sensor_type": "temperature",
+    "unit": "C",
+    "baseline": { "center": 35.0, "min": 10.0, "max": 60.0 },
+    "noise": { "std_dev": 1.5, "random_walk_factor": 0.15 },
+    "site": "plant-a",
+    "area": "cooling"
+  },
+  {
+    "sensor_id": "temp-003",
+    "name": "Ambient Temperature",
+    "sensor_type": "temperature",
+    "unit": "C",
+    "baseline": { "center": 22.0, "min": -10.0, "max": 45.0 },
+    "noise": { "std_dev": 0.5, "random_walk_factor": 0.05 },
+    "site": "plant-a",
+    "area": "outdoor"
+  },
+  {
+    "sensor_id": "pres-001",
+    "name": "Main Line Pressure",
+    "sensor_type": "pressure",
+    "unit": "kPa",
+    "baseline": { "center": 500.0, "min": 0.0, "max": 1000.0 },
+    "noise": { "std_dev": 10.0, "random_walk_factor": 0.08 },
+    "site": "plant-a",
+    "area": "main-line"
+  },
+  {
+    "sensor_id": "pres-002",
+    "name": "Hydraulic System Pressure",
+    "sensor_type": "pressure",
+    "unit": "kPa",
+    "baseline": { "center": 1200.0, "min": 0.0, "max": 2000.0 },
+    "noise": { "std_dev": 25.0, "random_walk_factor": 0.12 },
+    "site": "plant-a",
+    "area": "hydraulics"
+  },
+  {
+    "sensor_id": "vib-001",
+    "name": "Motor Vibration",
+    "sensor_type": "vibration",
+    "unit": "g",
+    "baseline": { "center": 0.5, "min": 0.0, "max": 5.0 },
+    "noise": { "std_dev": 0.1, "random_walk_factor": 0.2 },
+    "site": "plant-a",
+    "area": "motor-room"
+  },
+  {
+    "sensor_id": "vib-002",
+    "name": "Pump Vibration",
+    "sensor_type": "vibration",
+    "unit": "g",
+    "baseline": { "center": 0.3, "min": 0.0, "max": 3.0 },
+    "noise": { "std_dev": 0.05, "random_walk_factor": 0.15 },
+    "site": "plant-a",
+    "area": "pump-station"
+  },
+  {
+    "sensor_id": "dio-001",
+    "name": "Emergency Stop",
+    "sensor_type": "digital_io",
+    "baseline": { "center": 0.0, "min": 0.0, "max": 1.0 },
+    "noise": { "std_dev": 0.0, "random_walk_factor": 0.0 },
+    "site": "plant-a",
+    "area": "control-room"
+  },
+  {
+    "sensor_id": "dio-002",
+    "name": "Valve Position",
+    "sensor_type": "digital_io",
+    "baseline": { "center": 1.0, "min": 0.0, "max": 1.0 },
+    "noise": { "std_dev": 0.0, "random_walk_factor": 0.0 },
+    "site": "plant-a",
+    "area": "main-line"
+  },
+  {
+    "sensor_id": "hum-001",
+    "name": "Control Room Humidity",
+    "sensor_type": "humidity",
+    "unit": "%",
+    "baseline": { "center": 45.0, "min": 0.0, "max": 100.0 },
+    "noise": { "std_dev": 2.0, "random_walk_factor": 0.1 },
+    "site": "plant-a",
+    "area": "control-room"
+  },
+  {
+    "sensor_id": "flow-001",
+    "name": "Main Pipeline Flow",
+    "sensor_type": "flow_rate",
+    "unit": "L/min",
+    "baseline": { "center": 150.0, "min": 0.0, "max": 500.0 },
+    "noise": { "std_dev": 5.0, "random_walk_factor": 0.1 },
+    "site": "plant-a",
+    "area": "main-line"
+  }
+]

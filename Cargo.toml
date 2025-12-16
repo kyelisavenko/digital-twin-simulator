@@ -1,0 +1,56 @@
+[package]
+name = "digital-twin-simulator"
+version = "0.1.0"
+edition = "2021"
+authors = ["Digital Twin Team"]
+description = "A digital twin sensor simulator with InfluxDB persistence"
+license = "MIT"
+
+[dependencies]
+# Web framework
+axum = { version = "0.7", features = ["macros"] }
+tower = { version = "0.4", features = ["util"] }
+tower-http = { version = "0.5", features = ["cors", "trace"] }
+
+# Async runtime
+tokio = { version = "1", features = ["full"] }
+tokio-stream = { version = "0.1", features = ["sync"] }
+
+# Random number generation
+rand_distr = "0.4"
+
+# Serialization
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# HTTP client for InfluxDB
+reqwest = { version = "0.12", features = ["json"] }
+
+# Configuration
+dotenvy = "0.15"
+config = "0.14"
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Time handling
+chrono = { version = "0.4", features = ["serde"] }
+
+# Utilities
+uuid = { version = "1", features = ["v4", "serde"] }
+rand = "0.8"
+thiserror = "1"
+async-trait = "0.1"
+url = "2"
+
+# Server-Sent Events
+async-stream = "0.3"
+futures = "0.3"
+
+# MQTT client
+rumqttc = "0.24"
+
+[dev-dependencies]
+tokio-test = "0.4"
+proptest = "1.4"

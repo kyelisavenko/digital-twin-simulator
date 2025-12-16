@@ -1,0 +1,34 @@
+{
+  "api_keys": [
+    {
+      "api_key": "dev-api-key",
+      "tenant_id": "default",
+      "role": "admin"
+    },
+    {
+      "api_key": "readonly-key",
+      "tenant_id": "default",
+      "role": "reader"
+    },
+    {
+      "api_key": "tenant-b-key",
+      "tenant_id": "tenant-b",
+      "role": "admin"
+    }
+  ],
+  "tenants": {
+    "default": {
+      "tenant_id": "default",
+      "name": "Default Tenant",
+      "simulation_enabled": true,
+      "max_sensors": 1000
+    },
+    "tenant-b": {
+      "tenant_id": "tenant-b",
+      "name": "Tenant B",
+      "simulation_enabled": true,
+      "tick_interval_ms": 2000,
+      "max_sensors": 500
+    }
+  }
+}
